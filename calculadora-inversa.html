@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== PRIMARY SEO ===== -->
+    <title>Calculadora Inversa: ¿Qué nota necesito para mi carrera? | 2026</title>
+    <meta name="description" content="¿No sabes si te alcanza la nota? Introduce tu nota media y tu objetivo (Medicina, Derecho, etc.) y calcula exactamente cuántos puntos necesitas en la Selectividad (PAU/EvAU).">
+    <link rel="canonical" href="https://calculadora-pau.pages.dev/calculadora-inversa.html">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="apple-touch-icon" href="/logo.png">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta http-equiv="Content-Language" content="es">
+
+    <!-- ===== OPEN GRAPH ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculadora PAU">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Calculadora Inversa: Descubre qué nota te falta para tu carrera">
+    <meta property="og:description" content="Calcula exactamente cuántos puntos necesitas en la Selectividad para entrar en tu grado deseado.">
+    <meta property="og:url" content="https://calculadora-pau.pages.dev/calculadora-inversa.html">
+    <meta property="og:image" content="https://calculadora-pau.pages.dev/social-preview.png">
+
+    <!-- ===== SCHEMA: FAQPage (AI Overview Target) ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo se calcula la nota que necesito para la universidad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para calcular la nota que te falta, debes restar tu nota de acceso actual (60% Bachillerato + 40% Fase General) a la nota de corte de la carrera que deseas. Si la diferencia es positiva, esa es la cantidad de puntos extra que debes conseguir en la Fase Específica multiplicando las notas de tus asignaturas por su ponderación (0.1 o 0.2)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si mi nota no llega al corte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si tu nota actual es menor que la nota de corte, necesitas subir tus calificaciones en la Fase Específica (asignaturas voluntarias). Debes elegir materias con alta ponderación (0.2) para maximizar los 4 puntos extra disponibles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos puntos extra puedo sumar en la Selectividad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes sumar hasta un máximo de 4 puntos extra cursando la Fase Específica (asignaturas voluntarias). Solo cuentan las dos mejores notas aprobadas (igual o mayor a 5) multiplicadas por la ponderación de la universidad (0.1 o 0.2)."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #CBD5E1;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding: 20px; }
+        
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        /* Nav */
+        .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; color: var(--primary); text-decoration: none; }
+        .brand img { width: 32px; height: 32px; border-radius: 8px; }
+        .back-link { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+        .back-link:hover { color: var(--primary); }
+
+        /* Header */
+        .hero { text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 2.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 12px; line-height: 1.2; letter-spacing: -0.02em; }
+        .subtitle { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+        /* Cards */
+        .card { background: var(--card-bg); border-radius: 16px; padding: 30px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01); border: 1px solid #E2E8F0; margin-bottom: 25px; }
+        
+        /* Form Elements */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; color: var(--text-main); }
+        .input-hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; display: block; }
+        
+        input[type="number"], select { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; color: var(--text-main); background-color: #F8FAFC; transition: all 0.2s ease; }
+        input[type="number"]:focus, select:focus { outline: none; border-color: var(--primary); background-color: #FFF; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        /* Button */
+        .btn-calc { width: 100%; background: var(--primary); color: white; border: none; padding: 16px; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .btn-calc:hover { background: var(--primary-hover); }
+
+        /* Result Box */
+        .result-box { display: none; margin-top: 25px; background: #EFF6FF; border: 2px solid #BFDBFE; border-radius: 12px; padding: 25px; text-align: center; }
+        .result-box.active { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .result-title { font-size: 1.1rem; font-weight: 600; color: #1E3A8A; margin-bottom: 10px; }
+        .score-display { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+        .gap-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; }
+        .gap-text.success { color: var(--success); }
+        .gap-text.danger { color: var(--danger); }
+        
+        /* Progress Bar */
+        .progress-container { background: #E2E8F0; border-radius: 50px; height: 12px; margin: 15px 0; overflow: hidden; }
+        .progress-bar { height: 100%; border-radius: 50px; transition: width 0.8s ease-in-out, background-color 0.3s; }
+        
+        .result-detail { font-size: 0.95rem; color: var(--text-muted); margin-top: 15px; line-height: 1.5; }
+
+        /* Content / SEO Section */
+        .content-section { margin-top: 50px; border-top: 1px solid #E2E8F0; padding-top: 30px; }
+        .content-section h2 { font-size: 1.5rem; margin-bottom: 15px; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 20px; margin-bottom: 10px; color: var(--text-main); }
+        .content-section p, .content-section li { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px; }
+        .content-section ul { padding-left: 20px; }
+        
+        /* Footer */
+        footer { margin-top: 40px; text-align: center; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- NAV -->
+    <nav class="top-nav">
+        <a href="/" class="brand">
+            <img src="/logo.png" alt="Logo Calculadora PAU">
+            <span>Calculadora PAU</span>
+        </a>
+        <a href="/" class="back-link">← Volver al inicio</a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <h1>¿Qué nota necesito para mi carrera?</h1>
+        <p class="subtitle">Calcula exactamente cuántos puntos te faltan para entrar en tu grado deseado. Descubre la nota que necesitas en la Fase Específica.</p>
+    </header>
+
+    <!-- CALCULATOR CARD -->
+    <div class="card">
+        <form id="calcForm" onsubmit="event.preventDefault(); calcularInversa();">
+            
+            <div class="form-group">
+                <label for="nmb">1. Tu Nota Media de Bachillerato (0 - 10)</label>
+                <input type="number" id="nmb" step="0.01" min="0" max="10" placeholder="Ej. 8.50" required>
+            </div>
+
+            <div class="form-group">
+                <label for="fg">2. Tu Nota en la Fase General (0 - 10)</label>
+                <input type="number" id="fg" step="0.01" min="0" max="10" placeholder="Ej. 7.20" required>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="targetCourse">3. Tu Carrera Objetivo</label>
+                    <select id="targetCourse" required>
+                        <option value="" disabled selected>Selecciona un grado...</option>
+                        <option value="medicina">Medicina</option>
+                        <option value="derecho">Derecho</option>
+                        <option value="ade">ADE (Administración de Empresas)</option>
+                        <option value="enfermeria">Enfermería</option>
+                        <option value="psicologia">Psicología</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="targetRegion">Región / Comunidad</label>
+                    <select id="targetRegion" required>
+                        <option value="" disabled selected>Selecciona región...</option>
+                        <option value="madrid">Madrid</option>
+                        <option value="cataluna">Cataluña</option>
+                        <option value="andalucia">Andalucía</option>
+                        <option value="valencia">Valencia</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 10px;">
+                <label for="ponderacion">4. Ponderación de tus mejores asignaturas</label>
+                <select id="ponderacion">
+                    <option value="0.2">0.2 (Máxima prioridad para tu carrera)</option>
+                    <option value="0.1">0.1 (Prioridad media)</option>
+                </select>
+                <span class="input-hint">Si no sabes la ponderación, elige 0.2 para hacer el cálculo con el escenario más favorable.</span>
+            </div>
+
+            <button type="submit" class="btn-calc">
+                Calcular mi Nota Inversa
+            </button>
+        </form>
+
+        <!-- RESULT -->
+        <div id="resultBox" class="result-box" aria-live="polite">
+            <div class="result-title" id="resultTitle">Análisis de tu Nota</div>
+            <div class="score-display" id="currentScoreDisplay">0.000</div>
+            <div class="gap-text" id="gapText"></div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+            </div>
+
+            <p class="result-detail" id="detailText"></p>
+        </div>
+    </div>
+
+    <!-- SEO CONTENT -->
+    <div class="content-section">
+        <h2>¿Cómo funciona la Calculadora Inversa?</h2>
+        <p>La Calculadora Inversa es una herramienta diseñada para ayudarte a planificar tu futuro académico. En lugar de simplemente decirte tu nota actual, esta calculadora te dice <strong>exactamente qué nota necesitas</strong> en los exámenes de la Selectividad (PAU, EvAU o EBAU) para alcanzar la nota de corte de la carrera de tus sueños.</p>
+        
+        <h3>El problema de las Notas de Corte</h3>
+        <p>Cada año, las notas de corte suben o bajan dependiendo de la oferta y la demanda. Para carreras como <strong>Medicina</strong>, las notas de corte en universidades como la UCM (Madrid) o la UB (Cataluña) suelen superar los 12.5 puntos sobre 14. Si tu nota actual es de 10.5, saber que necesitas "2 puntos más" no es suficiente. Necesitas saber cuánto sacar en tus exámenes específicos.</p>
+
+        <h3>¿Cómo se calcula exactamente?</h3>
+        <ul>
+            <li><strong>Nota de Acceso (Sobre 10):</strong> Es el 60% de tu media de Bachillerato + el 40% de tu Fase General.</li>
+            <li><strong>Nota de Admisión (Sobre 14):</strong> Es tu Nota de Acceso + (Asignatura Específica 1 × Ponderación) + (Asignatura Específica 2 × Ponderación).</li>
+            <li>La Calculadora Inversa toma la Nota de Corte que deseas, le resta tu Nota de Acceso, y divide el resultado entre las ponderaciones de tus asignaturas para decirte cuánto necesitas sacar en cada examen.</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Calculadora PAU - Herramienta Educativa</p>
+        <p style="margin-top: 8px;">
+            <a href="/" style="color: var(--primary); text-decoration: none;">Inicio</a> | 
+            <a href="/privacidad.html" style="color: var(--primary); text-decoration: none;">Privacidad</a> | 
+            <a href="/aviso-legal.html" style="color: var(--primary); text-decoration: none;">Aviso Legal</a>
+        </p>
+    </footer>
+</div>
+
+<script>
+    // MASTER DATA ENGINE (2025/2026 Cutoffs - Approximate)
+    // Will be updated yearly
+    const cutoffs = {
+        medicina: { madrid: 13.05, cataluna: 12.68, andalucia: 12.90, valencia: 12.95 },
+        derecho: { madrid: 10.50, cataluna: 9.80, andalucia: 9.50, valencia: 9.70 },
+        ade: { madrid: 10.20, cataluna: 9.40, andalucia: 8.90, valencia: 9.10 },
+        enfermeria: { madrid: 11.20, cataluna: 10.50, andalucia: 10.80, valencia: 10.60 },
+        psicologia: { madrid: 10.80, cataluna: 9.90, andalucia: 10.20, valencia: 10.10 }
+    };
+
+    function calcularInversa() {
+        // 1. Get Inputs
+        const nmb = parseFloat(document.getElementById('nmb').value);
+        const fg = parseFloat(document.getElementById('fg').value);
+        const course = document.getElementById('targetCourse').value;
+        const region = document.getElementById('targetRegion').value;
+        const ponderacion = parseFloat(document.getElementById('ponderacion').value);
+
+        // 2. Validate
+        if (nmb < 0 || nmb > 10 || fg < 0 || fg > 10) {
+            alert("Por favor, introduce notas válidas entre 0 y 10.");
+            return;
+        }
+
+        // 3. Calculate Current Access Grade (Nota de Acceso)
+        const notaAcceso = (0.6 * nmb) + (0.4 * fg);
+        
+        // 4. Get Target Cutoff
+        const targetCutoff = cutoffs[course][region];
+        const courseName = document.getElementById('targetCourse').options[document.getElementById('targetCourse').selectedIndex].text;
+        const regionName = document.getElementById('targetRegion').options[document.getElementById('targetRegion').selectedIndex].text;
+
+        // 5. Calculate Gap
+        const gap = targetCutoff - notaAcceso;
+
+        // 6. Update UI
+        const resultBox = document.getElementById('resultBox');
+        const currentScoreDisplay = document.getElementById('currentScoreDisplay');
+        const gapText = document.getElementById('gapText');
+        const detailText = document.getElementById('detailText');
+        const progressBar = document.getElementById('progressBar');
+        const resultTitle = document.getElementById('resultTitle');
+
+        currentScoreDisplay.innerText = notaAcceso.toFixed(3).replace('.', ',');
+        resultTitle.innerText = `Análisis para ${courseName} en ${regionName}`;
+        
+        resultBox.classList.add('active');
+
+        // Progress Bar Calculation (Max possible is 14, but let's base it on the target)
+        let percentage = (notaAcceso / targetCutoff) * 100;
+        if (percentage > 100) percentage = 100;
+        progressBar.style.width = `${percentage}%`;
+
+        if (gap <= 0) {
+            // Success State
+            gapText.className = "gap-text success";
+            gapText.innerText = "¡Felicidades! Ya tienes la nota necesaria.";
+            detailText.innerText = `La nota de corte estimada para ${courseName} en ${regionName} es ${targetCutoff.toFixed(3)}. Tu nota actual de acceso es suficiente.`;
+            progressBar.style.backgroundColor = "var(--success)";
+        } else {
+            // Danger/Gap State
+            gapText.className = "gap-text danger";
+            gapText.innerText = `Te faltan ${gap.toFixed(3)} puntos para llegar al corte.`;
+            progressBar.style.backgroundColor = "var(--danger)";
+
+            // Calculate what they need per subject in Fase Específica
+            // Formula: Gap = (Score1 * Ponderacion) + (Score2 * Ponderacion)
+            // Assuming they want to split the effort equally between 2 subjects:
+            const requiredScorePerSubject = (gap / 2) / ponderacion;
+
+            if (requiredScorePerSubject > 10) {
+                detailText.innerHTML = `La nota de corte es ${targetCutoff.toFixed(3)}. <br><br><strong>Atención:</strong> Aunque saques un 10 en dos asignaturas específicas (ponderación ${ponderacion}), no llegarías al corte. Necesitarías buscar otra universidad o grado.`;
+            } else {
+                detailText.innerHTML = `La nota de corte estimada es <strong>${targetCutoff.toFixed(3)}</strong>.<br>Para conseguirlo, necesitas sacar al menos un <strong>${requiredScorePerSubject.toFixed(2).replace('.', ',')}</strong> en tus dos mejores asignaturas de la Fase Específica (asumiendo ponderación de ${ponderacion}).`;
+            }
+        }
+
+        // Scroll to result
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+</body>
+</html>
