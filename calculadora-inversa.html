@@ -128,6 +128,11 @@
         .content-section h3 { font-size: 1.1rem; margin-top: 20px; margin-bottom: 10px; color: var(--text-main); }
         .content-section p, .content-section li { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px; }
         .content-section ul { padding-left: 20px; }
+
+        /* NEW: Links Grid for Internal Linking */
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 15px; }
+        .links-grid a { display: block; background: #F1F5F9; color: #2563EB; text-decoration: none; padding: 10px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; border: 1px solid #E2E8F0; transition: all 0.2s; }
+        .links-grid a:hover { background: #EFF6FF; border-color: #BFDBFE; transform: translateY(-2px); }
         
         /* Footer */
         footer { margin-top: 40px; text-align: center; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 20px; }
@@ -214,6 +219,34 @@
             </div>
 
             <p class="result-detail" id="detailText"></p>
+        </div>
+    </div>
+
+    <!-- NEW SECTION: INTERNAL LINKS TO PSEO PAGES -->
+    <div class="content-section">
+        <h2>Consulta las Notas de Corte por Universidad</h2>
+        <p>Si ya sabes qué carrera quieres estudiar, consulta el corte exacto en las principales universidades públicas de España:</p>
+        
+        <div class="links-grid">
+            <a href="/nota-corte-medicina-ucm.html">Medicina UCM (Madrid)</a>
+            <a href="/nota-corte-derecho-ucm.html">Derecho UCM (Madrid)</a>
+            <a href="/nota-corte-ade-ucm.html">ADE UCM (Madrid)</a>
+            
+            <a href="/nota-corte-medicina-ub.html">Medicina UB (Cataluña)</a>
+            <a href="/nota-corte-derecho-ub.html">Derecho UB (Cataluña)</a>
+            <a href="/nota-corte-ade-ub.html">ADE UB (Cataluña)</a>
+
+            <a href="/nota-corte-medicina-uam.html">Medicina UAM (Madrid)</a>
+            <a href="/nota-corte-derecho-uam.html">Derecho UAM (Madrid)</a>
+            <a href="/nota-corte-ade-uam.html">ADE UAM (Madrid)</a>
+
+            <a href="/nota-corte-medicina-uab.html">Medicina UAB (Cataluña)</a>
+            <a href="/nota-corte-derecho-uab.html">Derecho UAB (Cataluña)</a>
+            <a href="/nota-corte-ade-uab.html">ADE UAB (Cataluña)</a>
+
+            <a href="/nota-corte-medicina-uc3m.html">Medicina UC3M (Madrid)</a>
+            <a href="/nota-corte-derecho-uc3m.html">Derecho UC3M (Madrid)</a>
+            <a href="/nota-corte-ade-uc3m.html">ADE UC3M (Madrid)</a>
         </div>
     </div>
 
